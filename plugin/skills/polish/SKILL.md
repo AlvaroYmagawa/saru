@@ -37,7 +37,21 @@ rules file alone.
    ask which, in one line. None: carry on at intimacy 2 and offer, after the message, to add them.
 3. **Write it** by `references/rules.md`, using the rules in the context: the recipients' rules,
    then the named channel's, then the channel kind's, then yours. Say only what the user said.
-4. **Present it** exactly like this, and nothing else:
+4. **Mark it** first, every time you produce a copy block, with the exact message:
+
+   ```sh
+   $SARU mark <<'SARU_MSG'
+   <the whole message>
+   SARU_MSG
+   ```
+
+   Saru's send guard refuses any Slack, Notion-comment or Gmail send whose text wasn't marked.
+   Send exactly the marked text (adding mention markup is fine). If the user asks to send their own
+   words unchanged, mark those words instead; that's their call.
+5. **Present it** in your reply, after the mark call and every other tool call of the turn, exactly
+   like this. The user does not see tool inputs (the terminal folds them), so the message in the
+   mark call is not shown to them: the copy block in the reply is the only place they read it.
+   Never write "the draft above" in place of it.
 
    ````
    **Polished — copy the block below:**
@@ -53,17 +67,6 @@ rules file alone.
    - Plain text inside the block (no Markdown: Slack shows it literally).
    - If the polish worked against a person's stored intimacy, add one line: *"Heads up — <name>'s
      notes say intimacy X but this read more like Y. Want me to update?"*
-5. **Mark it**, every time you produce a copy block, with the exact message:
-
-   ```sh
-   $SARU mark <<'SARU_MSG'
-   <the whole message>
-   SARU_MSG
-   ```
-
-   Saru's send guard refuses any Slack, Notion-comment or Gmail send whose text wasn't marked.
-   Send exactly the marked text (adding mention markup is fine). If the user asks to send their own
-   words unchanged, mark those words instead; that's their call.
 
 ## Replying in a thread
 
